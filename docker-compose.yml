@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: prompt_router
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      # Mount current directory to see route_log.jsonl on local filesystem
+      - .:/app
+    # Change command to run tests instead of keeping it in interactive mode
+    command: python cli.py --test
+    stdin_open: true # docker run -i
+    tty: true        # docker run -t
